@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCore — Your Health, Our Priority</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-900: #04342C;
+  --teal-800: #085041;
+  --teal-700: #0A5C4C;
+  --teal-600: #0F6E56;
+  --teal-500: #1A8A6C;
+  --teal-400: #1D9E75;
+  --teal-300: #4DB890;
+  --teal-200: #80D0AD;
+  --teal-100: #B5E5D1;
+  --teal-50: #E1F5EE;
+
+  --warm-900: #1C1917;
+  --warm-800: #292524;
+  --warm-700: #44403C;
+  --warm-600: #57534E;
+  --warm-500: #78716C;
+  --warm-400: #A8A29E;
+  --warm-300: #D6D3D1;
+  --warm-200: #E7E5E4;
+  --warm-100: #F5F5F4;
+  --warm-50: #FAFAF9;
+
+  --gold: #C9952A;
+  --gold-light: #FBF0D9;
+  --red: #DC2626;
+  --red-light: #FEE2E2;
+  --blue: #2563EB;
+  --blue-light: #DBEAFE;
+
+  --primary: var(--teal-600);
+  --primary-dark: var(--teal-800);
+  --primary-light: var(--teal-50);
+  --accent: var(--teal-400);
+  --text-dark: var(--warm-900);
+  --text-body: var(--warm-700);
+  --text-muted: var(--warm-500);
+  --text-hint: var(--warm-400);
+  --border: var(--warm-200);
+  --surface: var(--warm-50);
+  --white: #FFFFFF;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 4px rgba(4,52,44,0.06);
+  --shadow-md: 0 4px 20px rgba(4,52,44,0.10);
+  --shadow-lg: 0 12px 48px rgba(4,52,44,0.14);
+  --shadow-xl: 0 24px 80px rgba(4,52,44,0.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--white);
+  color:var(--text-dark);
+  font-size:15px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--teal-200);border-radius:4px;}
+
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ─── NAV ─── */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(15,110,86,0.1);
+  padding:0 5%;
+  display:flex;align-items:center;gap:0;
+  height:68px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;margin-right:40px;
+  flex-shrink:0;
+}
+.nav-logo-mark{
+  width:36px;height:36px;
+  background:var(--primary);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:16px;font-weight:700;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.nav-logo-text{
+  font-family:'Fraunces',serif;
+  font-size:20px;font-weight:600;
+  color:var(--teal-900);letter-spacing:-0.3px;
+}
+.nav-logo-text em{color:var(--accent);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1;}
+.nav-link{
+  padding:8px 14px;
+  color:var(--text-body);
+  font-size:14px;font-weight:500;
+  border-radius:var(--radius-sm);
+  cursor:pointer;transition:all 0.18s;
+  border:none;background:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  text-decoration:none;
+}
+.nav-link:hover{background:var(--teal-50);color:var(--primary);}
+.nav-link.active{color:var(--primary);background:var(--teal-50);}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.btn-nav-login{
+  padding:9px 20px;
+  border:1.5px solid var(--primary);
+  border-radius:var(--radius-full);
+  color:var(--primary);
+  font-size:14px;font-weight:600;
+  cursor:pointer;background:white;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.18s;
+}
+.btn-nav-login:hover{background:var(--primary-light);}
+.btn-nav-book{
+  padding:9px 22px;
+  background:var(--primary);
+  border:none;border-radius:var(--radius-full);
+  color:white;
+  font-size:14px;font-weight:600;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.18s;
+}
+.btn-nav-book:hover{background:var(--primary-dark);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:calc(100vh - 68px);
+  background:var(--teal-900);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  padding:80px 5% 60px;
+}
+.hero-bg-rings{
+  position:absolute;right:-200px;top:50%;transform:translateY(-50%);
+  width:700px;height:700px;
+  opacity:0.12;pointer-events:none;
+}
+.hero-bg-rings circle{fill:none;stroke:var(--teal-300);}
+.hero-leaf{
+  position:absolute;bottom:-40px;left:-60px;
+  width:400px;height:400px;
+  background:var(--teal-800);
+  border-radius:50% 80% 50% 20%;
+  opacity:0.5;
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:580px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(29,158,117,0.18);
+  border:1px solid rgba(29,158,117,0.35);
+  border-radius:var(--radius-full);
+  padding:6px 14px;
+  color:var(--teal-200);
+  font-size:13px;font-weight:500;
+  margin-bottom:28px;
+}
+.hero-badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal-300);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.85);}}
+.hero-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(38px,5vw,62px);
+  font-weight:300;
+  line-height:1.1;
+  color:white;
+  margin-bottom:24px;
+  letter-spacing:-1px;
+}
+.hero-title em{
+  font-style:italic;color:var(--teal-300);
+}
+.hero-desc{
+  font-size:17px;
+  color:var(--teal-200);
+  margin-bottom:40px;
+  line-height:1.7;
+  font-weight:300;
+  max-width:460px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;}
+.btn-hero-primary{
+  padding:16px 32px;
+  background:var(--accent);
+  border:none;border-radius:var(--radius-full);
+  color:white;font-size:15px;font-weight:600;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-hero-primary:hover{background:var(--teal-300);transform:translateY(-1px);}
+.btn-hero-secondary{
+  padding:16px 32px;
+  background:rgba(255,255,255,0.1);
+  border:1.5px solid rgba(255,255,255,0.25);
+  border-radius:var(--radius-full);
+  color:white;font-size:15px;font-weight:500;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.2s;
+  backdrop-filter:blur(8px);
+}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.18);}
+.hero-stats{
+  display:flex;gap:32px;
+}
+.hero-stat-val{
+  font-family:'Fraunces',serif;
+  font-size:28px;font-weight:600;color:white;
+  line-height:1;
+}
+.hero-stat-label{font-size:12px;color:var(--teal-300);margin-top:4px;}
+
+.hero-visual{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  z-index:2;
+}
+.hero-card-stack{position:relative;width:340px;height:460px;}
+.hero-card{
+  position:absolute;
+  background:white;
+  border-radius:var(--radius-lg);
+  padding:22px;
+  box-shadow:var(--shadow-xl);
+}
+.hero-card-main{
+  width:300px;left:0;top:0;z-index:3;
+}
+.hero-card-back{
+  width:280px;left:30px;top:20px;z-index:2;
+  background:var(--teal-50);
+  opacity:0.9;
+}
+.hero-card-far{
+  width:260px;left:55px;top:36px;z-index:1;
+  background:var(--teal-100);
+  opacity:0.7;
+}
+.card-doc-row{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.card-doc-avatar{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;color:white;
+  flex-shrink:0;
+}
+.card-doc-name{font-weight:600;font-size:14px;}
+.card-doc-spec{font-size:12px;color:var(--text-muted);}
+.card-appt-label{font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
+.card-appt-time{
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.card-time-chip{
+  padding:7px 12px;
+  border-radius:var(--radius-sm);
+  font-size:12px;font-weight:600;
+  border:1.5px solid;cursor:pointer;
+}
+.chip-available{border-color:var(--teal-200);color:var(--primary);background:var(--teal-50);}
+.chip-selected{border-color:var(--primary);background:var(--primary);color:white;}
+.chip-taken{border-color:var(--border);color:var(--text-hint);background:var(--warm-100);}
+.card-confirm-btn{
+  width:100%;padding:11px;margin-top:16px;
+  background:var(--primary);border:none;
+  border-radius:var(--radius-md);color:white;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.card-rating{
+  display:flex;gap:3px;margin-top:12px;
+}
+.star{color:var(--gold);font-size:13px;}
+.card-rating-text{font-size:12px;color:var(--text-muted);margin-left:4px;}
+
+/* ─── SECTION ─── */
+.section{padding:90px 5%;}
+.section-alt{background:var(--warm-50);}
+.section-dark{background:var(--teal-900);}
+
+.section-eyebrow{
+  font-size:12px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--primary);margin-bottom:12px;
+}
+.section-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(28px,4vw,44px);
+  font-weight:400;line-height:1.15;
+  color:var(--text-dark);
+  margin-bottom:16px;
+  letter-spacing:-0.5px;
+}
+.section-title em{font-style:italic;color:var(--primary);}
+.section-title.light{color:white;}
+.section-title.light em{color:var(--teal-300);}
+.section-desc{
+  font-size:16px;color:var(--text-body);
+  line-height:1.7;max-width:520px;
+  font-weight:300;
+}
+.section-desc.light{color:var(--teal-200);}
+
+/* ─── SERVICE CARDS ─── */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:48px;
+}
+.service-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:28px 24px;
+  transition:all 0.25s;
+  cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  transform:scaleX(0);transition:transform 0.25s;
+  transform-origin:left;
+}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--teal-200);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-card.s1::before{background:var(--teal-400);}
+.service-card.s2::before{background:var(--blue);}
+.service-card.s3::before{background:var(--gold);}
+.service-card.s4::before{background:var(--red);}
+.service-card.s5::before{background:var(--teal-600);}
+.service-card.s6::before{background:#7C3AED;}
+
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;
+}
+.service-title{font-size:16px;font-weight:600;margin-bottom:8px;}
+.service-desc{font-size:13.5px;color:var(--text-body);line-height:1.6;}
+
+/* ─── DOCTOR CARDS ─── */
+.doctors-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:48px;
+}
+.doctor-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:all 0.25s;
+  cursor:pointer;
+}
+.doctor-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--teal-100);}
+.doctor-card-top{
+  padding:28px 24px 20px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.doctor-avatar-wrap{
+  position:relative;display:inline-block;margin-bottom:14px;
+}
+.doctor-avatar{
+  width:90px;height:90px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:700;color:white;
+  margin:0 auto;
+  border:4px solid white;
+  box-shadow:0 4px 16px rgba(0,0,0,0.1);
+}
+.doctor-avail-badge{
+  position:absolute;bottom:4px;right:0;
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;
+}
+.doctor-avail-badge.available{background:#22C55E;}
+.doctor-avail-badge.busy{background:#F59E0B;}
+.doctor-name{font-size:17px;font-weight:600;margin-bottom:3px;}
+.doctor-spec{font-size:13px;color:var(--primary);font-weight:500;margin-bottom:6px;}
+.doctor-creds{font-size:12px;color:var(--text-muted);}
+.doctor-rating{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  margin-top:10px;
+}
+.doctor-card-bottom{padding:16px 20px;}
+.doctor-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.doc-tag{
+  padding:4px 10px;border-radius:var(--radius-full);
+  font-size:11px;font-weight:500;
+  background:var(--teal-50);color:var(--teal-700);
+}
+.doc-info-row{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--text-muted);margin-bottom:6px;
+}
+.btn-book-doc{
+  width:100%;padding:10px;
+  background:var(--primary);border:none;
+  border-radius:var(--radius-md);
+  color:white;font-size:13px;font-weight:600;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.18s;margin-top:12px;
+}
+.btn-book-doc:hover{background:var(--primary-dark);}
+.btn-view-doc{
+  width:100%;padding:10px;
+  background:white;border:1.5px solid var(--border);
+  border-radius:var(--radius-md);
+  color:var(--text-body);font-size:13px;font-weight:600;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.18s;margin-top:8px;
+}
+.btn-view-doc:hover{border-color:var(--primary);color:var(--primary);}
+
+/* ─── FEATURES / WHY ─── */
+.features-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;align-items:center;
+}
+.feature-list{margin-top:32px;}
+.feature-item{
+  display:flex;gap:16px;margin-bottom:28px;
+}
+.feature-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:18px;
+  background:var(--teal-50);
+}
+.feature-title{font-size:15px;font-weight:600;margin-bottom:4px;}
+.feature-desc{font-size:13.5px;color:var(--text-body);line-height:1.6;}
+
+.feature-visual{
+  position:relative;background:var(--teal-900);
+  border-radius:var(--radius-xl);
+  overflow:hidden;padding:36px;
+  min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.feature-visual-bg{
+  position:absolute;top:0;left:0;right:0;bottom:0;opacity:0.15;
+  background:repeating-linear-gradient(
+    45deg,var(--teal-400) 0px,var(--teal-400) 1px,transparent 1px,transparent 24px
+  );
+}
+.feature-visual-cards{position:relative;z-index:1;}
+.fv-card{
+  background:rgba(255,255,255,0.95);
+  border-radius:var(--radius-md);
+  padding:14px 16px;margin-bottom:10px;
+  display:flex;align-items:center;gap:12px;
+  backdrop-filter:blur(10px);
+}
+.fv-icon{
+  width:36px;height:36px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.fv-title{font-size:13px;font-weight:600;margin-bottom:2px;}
+.fv-sub{font-size:11px;color:var(--text-muted);}
+.fv-right{margin-left:auto;}
+.fv-badge{
+  padding:4px 10px;border-radius:var(--radius-full);
+  font-size:11px;font-weight:600;
+}
+.fv-badge.green{background:#DCFCE7;color:#166534;}
+.fv-badge.amber{background:#FEF3C7;color:#92400E;}
+.fv-badge.blue{background:#DBEAFE;color:#1E40AF;}
+
+/* ─── PROCESS STEPS ─── */
+.steps-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  margin-top:56px;
+  position:relative;
+}
+.steps-row::before{
+  content:'';
+  position:absolute;top:28px;left:10%;right:10%;height:1px;
+  background:var(--teal-200);z-index:0;
+}
+.step-item{text-align:center;position:relative;z-index:1;}
+.step-num{
+  width:56px;height:56px;
+  background:var(--primary);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;color:white;
+  margin:0 auto 18px;
+  border:4px solid white;
+  box-shadow:0 0 0 2px var(--teal-200);
+  font-family:'Fraunces',serif;
+}
+.step-title{font-size:15px;font-weight:600;margin-bottom:6px;}
+.step-desc{font-size:13px;color:var(--text-body);line-height:1.6;}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:48px;
+}
+.testimonial-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:var(--radius-lg);
+  padding:28px;
+  transition:all 0.2s;
+}
+.testimonial-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);}
+.quote-mark{
+  font-family:'Fraunces',serif;
+  font-size:48px;line-height:1;color:var(--teal-400);
+  margin-bottom:12px;
+}
+.testimonial-text{
+  font-size:14.5px;color:rgba(255,255,255,0.85);
+  line-height:1.7;font-weight:300;margin-bottom:20px;
+}
+.testimonial-author{display:flex;align-items:center;gap:10px;}
+.testimonial-avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:white;flex-shrink:0;
+}
+.testimonial-name{font-size:13px;font-weight:600;color:white;}
+.testimonial-role{font-size:12px;color:var(--teal-300);}
+
+/* ─── STATS BAND ─── */
+.stats-band{
+  background:var(--primary);
+  padding:60px 5%;
+}
+.stats-band-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat-item{
+  text-align:center;padding:0 20px;
+  border-right:1px solid rgba(255,255,255,0.2);
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Fraunces',serif;
+  font-size:44px;font-weight:600;color:white;
+  line-height:1;margin-bottom:6px;
+}
+.stat-lbl{font-size:13px;color:var(--teal-100);font-weight:300;}
+
+/* ─── BOOKING FORM ─── */
+.booking-wrapper{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;min-height:600px;
+  border-radius:var(--radius-xl);overflow:hidden;
+  box-shadow:var(--shadow-xl);margin-top:56px;
+}
+.booking-left{
+  background:var(--teal-800);
+  padding:52px 44px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.booking-left-title{
+  font-family:'Fraunces',serif;
+  font-size:34px;font-weight:400;color:white;
+  line-height:1.2;margin-bottom:16px;
+  letter-spacing:-0.5px;
+}
+.booking-left-title em{color:var(--teal-300);font-style:italic;}
+.booking-left-desc{font-size:15px;color:var(--teal-200);margin-bottom:40px;font-weight:300;line-height:1.7;}
+.booking-info-item{
+  display:flex;align-items:flex-start;gap:14px;
+  margin-bottom:20px;
+}
+.booking-info-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.booking-info-title{font-size:14px;font-weight:600;color:white;margin-bottom:2px;}
+.booking-info-sub{font-size:13px;color:var(--teal-200);}
+
+.booking-right{
+  background:white;padding:52px 44px;
+}
+.booking-right-title{font-size:22px;font-weight:700;margin-bottom:28px;}
+
+.form-group{margin-bottom:18px;}
+.form-label{
+  display:block;font-size:12px;font-weight:600;
+  color:var(--text-body);margin-bottom:7px;
+  letter-spacing:0.3px;text-transform:uppercase;
+}
+.form-input{
+  width:100%;padding:12px 16px;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-md);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;color:var(--text-dark);
+  background:white;outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  appearance:none;
+}
+.form-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,110,86,0.1);}
+.form-select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2378716C' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:40px;cursor:pointer;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-textarea{resize:vertical;min-height:90px;}
+
+/* ─── TIME SLOTS ─── */
+.time-slots-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.time-slot{
+  padding:8px 14px;border-radius:var(--radius-sm);
+  font-size:12px;font-weight:600;
+  border:1.5px solid var(--border);
+  cursor:pointer;transition:all 0.15s;
+  color:var(--text-body);
+}
+.time-slot:hover:not(.taken){border-color:var(--primary);color:var(--primary);background:var(--teal-50);}
+.time-slot.selected{background:var(--primary);border-color:var(--primary);color:white;}
+.time-slot.taken{opacity:0.4;cursor:not-allowed;text-decoration:line-through;}
+
+.btn-submit{
+  width:100%;padding:15px;
+  background:var(--primary);border:none;
+  border-radius:var(--radius-md);
+  color:white;font-size:15px;font-weight:600;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.2s;margin-top:8px;
+}
+.btn-submit:hover{background:var(--primary-dark);transform:translateY(-1px);}
+.btn-submit:active{transform:none;}
+
+/* ─── SUCCESS ─── */
+.booking-success{
+  display:none;
+  text-align:center;padding:40px 20px;
+}
+.booking-success.show{display:block;}
+.success-checkmark{
+  width:72px;height:72px;
+  background:var(--teal-50);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;margin:0 auto 20px;
+  border:3px solid var(--teal-100);
+}
+.success-title{font-size:22px;font-weight:700;margin-bottom:8px;}
+.success-desc{font-size:14px;color:var(--text-muted);margin-bottom:24px;line-height:1.6;}
+.success-card{
+  background:var(--warm-50);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:20px;margin:20px 0;text-align:left;
+}
+.success-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px solid var(--border);}
+.success-row:last-child{border-bottom:none;}
+.success-row span:first-child{color:var(--text-muted);}
+.success-row span:last-child{font-weight:600;}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img{
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  background:var(--teal-800);
+  height:460px;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.about-visual-rings{position:absolute;inset:0;opacity:0.2;}
+.about-center{position:relative;z-index:1;text-align:center;}
+.about-icon{font-size:80px;margin-bottom:12px;}
+.about-center-text{
+  font-family:'Fraunces',serif;
+  font-size:22px;color:white;font-weight:300;
+}
+.about-content .section-title{margin-bottom:20px;}
+.about-text{font-size:15px;color:var(--text-body);line-height:1.8;margin-bottom:20px;font-weight:300;}
+.about-bullets{list-style:none;margin-top:20px;}
+.about-bullet{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.about-bullet:last-child{border-bottom:none;}
+.bullet-check{color:var(--primary);font-size:16px;font-weight:700;}
+
+/* ─── CONTACT / INFO ─── */
+.info-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:48px;
+}
+.info-card{
+  background:white;border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:28px;
+  text-align:center;
+}
+.info-card-icon{
+  font-size:36px;margin-bottom:16px;
+}
+.info-card-title{font-size:16px;font-weight:700;margin-bottom:8px;}
+.info-card-text{font-size:13.5px;color:var(--text-body);line-height:1.7;}
+.info-card-link{
+  display:inline-block;margin-top:12px;
+  font-size:13px;font-weight:600;color:var(--primary);
+  text-decoration:none;
+}
+.hours-table{width:100%;margin-top:20px;font-size:13px;}
+.hours-table tr td{padding:7px 0;border-bottom:1px solid var(--border);}
+.hours-table tr:last-child td{border-bottom:none;}
+.hours-table td:last-child{text-align:right;font-weight:600;color:var(--primary);}
+
+/* ─── FOOTER ─── */
+.footer{
+  background:var(--warm-900);
+  padding:60px 5% 32px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;margin-bottom:48px;
+}
+.footer-brand{}
+.footer-logo-text{
+  font-family:'Fraunces',serif;
+  font-size:22px;color:white;margin-bottom:12px;
+}
+.footer-logo-text em{color:var(--teal-400);font-style:normal;}
+.footer-tagline{font-size:13px;color:var(--warm-400);line-height:1.7;max-width:240px;}
+.footer-col-title{font-size:12px;font-weight:700;color:white;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
+.footer-link{
+  display:block;font-size:13px;color:var(--warm-400);
+  margin-bottom:10px;cursor:pointer;
+  transition:color 0.15s;text-decoration:none;
+}
+.footer-link:hover{color:var(--teal-300);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:28px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{font-size:12px;color:var(--warm-600);}
+.footer-badges{display:flex;gap:10px;}
+.footer-badge{
+  padding:5px 12px;border-radius:var(--radius-full);
+  font-size:11px;font-weight:600;
+  background:rgba(255,255,255,0.06);color:var(--warm-400);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+/* ─── PATIENT DASHBOARD ─── */
+.patient-dashboard{padding:40px 5%;}
+.pd-header{
+  background:var(--teal-800);
+  border-radius:var(--radius-xl);
+  padding:36px 40px;
+  display:flex;align-items:center;gap:20px;
+  margin-bottom:28px;color:white;
+}
+.pd-avatar{
+  width:70px;height:70px;border-radius:50%;
+  background:var(--teal-400);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:700;border:3px solid rgba(255,255,255,0.3);
+}
+.pd-name{font-family:'Fraunces',serif;font-size:26px;font-weight:400;margin-bottom:4px;}
+.pd-info{font-size:13px;color:var(--teal-200);}
+.pd-actions{margin-left:auto;display:flex;gap:10px;}
+.btn-pd{
+  padding:10px 20px;border-radius:var(--radius-full);
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  border:none;transition:all 0.18s;
+}
+.btn-pd-primary{background:var(--accent);color:white;}
+.btn-pd-primary:hover{background:var(--teal-300);}
+.btn-pd-outline{background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.3);}
+.btn-pd-outline:hover{background:rgba(255,255,255,0.2);}
+
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.pd-card{
+  background:white;border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;
+}
+.pd-card-title{
+  font-size:15px;font-weight:700;margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.pd-card-title-icon{font-size:18px;}
+
+.pd-appt-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.05);
+}
+.pd-appt-item:last-child{border-bottom:none;}
+.pd-appt-date{
+  width:44px;height:44px;border-radius:var(--radius-sm);
+  background:var(--teal-50);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.pd-date-day{font-size:16px;font-weight:700;color:var(--primary);line-height:1;}
+.pd-date-mo{font-size:10px;color:var(--teal-600);font-weight:600;}
+.pd-appt-info{flex:1;}
+.pd-appt-name{font-size:13px;font-weight:600;margin-bottom:2px;}
+.pd-appt-type{font-size:12px;color:var(--text-muted);}
+
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:var(--radius-full);
+  font-size:11px;font-weight:600;
+}
+.badge-green{background:#DCFCE7;color:#166534;}
+.badge-amber{background:#FEF3C7;color:#92400E;}
+.badge-red{background:#FEE2E2;color:#991B1B;}
+.badge-blue{background:#DBEAFE;color:#1E40AF;}
+
+.pd-rx-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.05);
+}
+.pd-rx-item:last-child{border-bottom:none;}
+.pd-rx-icon{
+  width:34px;height:34px;border-radius:var(--radius-sm);
+  background:var(--teal-50);display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.pd-rx-name{font-size:13px;font-weight:600;}
+.pd-rx-dose{font-size:11px;color:var(--text-muted);}
+
+.vital-mini{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-radius:var(--radius-md);
+  background:var(--warm-50);border:1px solid var(--border);
+  margin-bottom:8px;
+}
+.vital-mini-val{font-size:15px;font-weight:700;}
+.vital-mini-lbl{font-size:12px;color:var(--text-muted);}
+.vital-mini-status{font-size:11px;font-weight:600;padding:3px 8px;border-radius:var(--radius-full);}
+.vm-normal{background:#DCFCE7;color:#166534;}
+.vm-warning{background:#FEF3C7;color:#92400E;}
+
+/* ─── DOCTOR PROFILE PAGE ─── */
+.doc-profile-hero{
+  background:var(--teal-900);
+  padding:60px 5%;
+  display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;
+}
+.doc-profile-avatar{
+  width:140px;height:140px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;font-weight:700;color:white;
+  border:5px solid rgba(255,255,255,0.2);
+}
+.doc-profile-name{
+  font-family:'Fraunces',serif;font-size:38px;
+  font-weight:400;color:white;margin-bottom:6px;letter-spacing:-0.5px;
+}
+.doc-profile-spec{font-size:17px;color:var(--teal-300);font-weight:500;margin-bottom:12px;}
+.doc-profile-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.doc-profile-badge{
+  padding:5px 14px;border-radius:var(--radius-full);
+  border:1px solid rgba(255,255,255,0.2);
+  font-size:12px;color:rgba(255,255,255,0.8);
+}
+.doc-profile-content{padding:48px 5%;}
+.doc-profile-grid{display:grid;grid-template-columns:2fr 1fr;gap:32px;}
+
+/* ─── MODAL ─── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.55);
+  z-index:1000;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:white;border-radius:var(--radius-xl);
+  padding:40px;max-width:460px;width:90%;
+  box-shadow:var(--shadow-xl);
+  animation:modalIn 0.25s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(10px);}to{opacity:1;transform:none;}}
+.modal-title{font-family:'Fraunces',serif;font-size:26px;font-weight:400;margin-bottom:6px;}
+.modal-sub{font-size:14px;color:var(--text-muted);margin-bottom:28px;}
+.modal-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:24px;}
+.modal-tab{
+  padding:8px 18px;font-size:13px;font-weight:600;
+  color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;
+  margin-bottom:-1px;transition:all 0.15s;
+  background:none;border-left:none;border-right:none;border-top:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.modal-tab.active{color:var(--primary);border-bottom-color:var(--primary);}
+.modal-tab-content{display:none;}
+.modal-tab-content.active{display:block;}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  width:32px;height:32px;border-radius:50%;
+  background:var(--warm-100);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--text-body);
+}
+.modal-close:hover{background:var(--warm-200);}
+
+/* Responsive helpers */
+.hidden{display:none !important;}
+.ml-auto{margin-left:auto;}
+.text-center{text-align:center;}
+.mb-0{margin-bottom:0;}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.hero-content > *{animation:fadeUp 0.6s ease both;}
+.hero-content > *:nth-child(1){animation-delay:0.1s;}
+.hero-content > *:nth-child(2){animation-delay:0.2s;}
+.hero-content > *:nth-child(3){animation-delay:0.3s;}
+.hero-content > *:nth-child(4){animation-delay:0.4s;}
+.hero-content > *:nth-child(5){animation-delay:0.5s;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  NAV                                           -->
+<!-- ═══════════════════════════════════════════════ -->
+<nav class="nav" id="main-nav">
+  <a class="nav-logo" onclick="showSection('home')" style="cursor:pointer;">
+    <div class="nav-logo-mark">M</div>
+    <span class="nav-logo-text">Medi<em>Core</em></span>
+  </a>
+  <div class="nav-links">
+    <span class="nav-link active" id="nav-home" onclick="showSection('home')">Home</span>
+    <span class="nav-link" id="nav-services" onclick="showSection('services')">Services</span>
+    <span class="nav-link" id="nav-doctors" onclick="showSection('doctors')">Our Doctors</span>
+    <span class="nav-link" id="nav-about" onclick="showSection('about')">About</span>
+    <span class="nav-link" id="nav-contact" onclick="showSection('contact')">Contact</span>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-nav-login" onclick="openModal()">Patient Login</button>
+    <button class="btn-nav-book" onclick="showSection('book')">Book Appointment</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SECTION: HOME                                 -->
+<!-- ═══════════════════════════════════════════════ -->
+<section id="section-home" class="page active">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-leaf"></div>
+    <svg class="hero-bg-rings" viewBox="0 0 700 700"><circle cx="350" cy="350" r="150" stroke-width="1"/><circle cx="350" cy="350" r="220" stroke-width="1"/><circle cx="350" cy="350" r="290" stroke-width="1"/><circle cx="350" cy="350" r="340" stroke-width="0.5"/></svg>
+
+    <div class="hero-content">
+      <div class="hero-badge"><div class="hero-badge-dot"></div>Now accepting new patients — Metro Manila</div>
+      <h1 class="hero-title">Your health in <em>expert hands,</em> closer than ever.</h1>
+      <p class="hero-desc">MediCore brings world-class healthcare to your fingertips. Book appointments, consult with specialists, and manage your health — all in one place.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="showSection('book')">
+          Book an Appointment
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn-hero-secondary" onclick="showSection('doctors')">Meet Our Doctors</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-val">10,000+</div><div class="hero-stat-label">Patients Served</div></div>
+        <div><div class="hero-stat-val">45+</div><div class="hero-stat-label">Specialists</div></div>
+        <div><div class="hero-stat-val">15+</div><div class="hero-stat-label">Years of Care</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hero-card hero-card-far"></div>
+        <div class="hero-card hero-card-back"></div>
+        <div class="hero-card hero-card-main">
+          <div class="card-doc-row">
+            <div class="card-doc-avatar" style="background:var(--teal-600)">DS</div>
+            <div>
+              <div class="card-doc-name">Dr. Danna Santos</div>
+              <div class="card-doc-spec">Internal Medicine · ⭐ 4.9</div>
+            </div>
+          </div>
+          <div class="card-appt-label">Available Today — May 12</div>
+          <div class="card-appt-time">
+            <div class="card-time-chip chip-taken">08:00</div>
+            <div class="card-time-chip chip-taken">09:30</div>
+            <div class="card-time-chip chip-selected">11:00</div>
+            <div class="card-time-chip chip-available">13:30</div>
+            <div class="card-time-chip chip-available">15:00</div>
+            <div class="card-time-chip chip-available">16:30</div>
+          </div>
+          <button class="card-confirm-btn">Confirm — 11:00 AM</button>
+          <div class="card-rating">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            <span class="card-rating-text">4.9 · 312 reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Preview -->
+  <div class="section">
+    <div class="section-eyebrow">What We Offer</div>
+    <div class="section-title">Comprehensive care <em>across all specialties</em></div>
+    <div class="section-desc">From preventive care to specialized treatment, MediCore covers the full spectrum of modern healthcare.</div>
+    <div class="services-grid">
+      <div class="service-card s1" onclick="showSection('services')">
+        <div class="service-icon" style="background:#E1F5EE;">🫀</div>
+        <div class="service-title">Cardiology</div>
+        <div class="service-desc">Heart disease prevention, ECG, stress tests, and cardiac rehabilitation by board-certified cardiologists.</div>
+      </div>
+      <div class="service-card s2" onclick="showSection('services')">
+        <div class="service-icon" style="background:#DBEAFE;">🩺</div>
+        <div class="service-title">Internal Medicine</div>
+        <div class="service-desc">Comprehensive adult healthcare, chronic disease management, and preventive medicine.</div>
+      </div>
+      <div class="service-card s3" onclick="showSection('services')">
+        <div class="service-icon" style="background:#FBF0D9;">🧠</div>
+        <div class="service-title">Neurology</div>
+        <div class="service-desc">Diagnosis and treatment of brain, spine, and nervous system disorders including stroke and epilepsy.</div>
+      </div>
+      <div class="service-card s4" onclick="showSection('services')">
+        <div class="service-icon" style="background:#FEE2E2;">🔬</div>
+        <div class="service-title">Laboratory & Diagnostics</div>
+        <div class="service-desc">Full-service laboratory with same-day results, imaging, and diagnostic procedures.</div>
+      </div>
+      <div class="service-card s5" onclick="showSection('services')">
+        <div class="service-icon" style="background:#E1F5EE;">🍃</div>
+        <div class="service-title">Endocrinology</div>
+        <div class="service-desc">Diabetes management, thyroid disorders, hormone therapy, and metabolic conditions.</div>
+      </div>
+      <div class="service-card s6" onclick="showSection('services')">
+        <div class="service-icon" style="background:#EDE9FE;">🧬</div>
+        <div class="service-title">Oncology</div>
+        <div class="service-desc">Cancer screening, early detection, chemotherapy support, and personalized treatment planning.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it Works -->
+  <div class="section section-alt">
+    <div class="text-center">
+      <div class="section-eyebrow">How It Works</div>
+      <div class="section-title" style="margin:0 auto 16px;">Getting care is <em>simple</em></div>
+      <div class="section-desc" style="margin:0 auto;">Four easy steps to see a doctor, from booking to treatment.</div>
+    </div>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-title">Create Your Account</div>
+        <div class="step-desc">Register as a patient with your basic info and PhilHealth details.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-title">Choose a Doctor</div>
+        <div class="step-desc">Browse our specialists by department, availability, and patient ratings.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-title">Book Appointment</div>
+        <div class="step-desc">Select your preferred date, time, and consultation type (in-person or teleconsult).</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-title">Get Treated</div>
+        <div class="step-desc">Attend your appointment and access prescriptions, results, and follow-ups online.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why MediCore -->
+  <div class="section">
+    <div class="features-grid">
+      <div>
+        <div class="section-eyebrow">Why MediCore</div>
+        <div class="section-title">Healthcare built <em>around you</em></div>
+        <div class="section-desc">We combine clinical excellence with technology to make your healthcare experience seamless.</div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div><div class="feature-title">HIPAA-Compliant & Secure</div><div class="feature-desc">Your medical records are protected with 256-bit encryption and strict access controls.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <div><div class="feature-title">Access Anytime, Anywhere</div><div class="feature-desc">View your records, book appointments, and receive results on any device, 24/7.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <div><div class="feature-title">Same-Day Results</div><div class="feature-desc">Most lab results delivered digitally within hours, with automatic physician notification.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💊</div>
+            <div><div class="feature-title">Digital Prescriptions</div><div class="feature-desc">Receive, manage, and renew prescriptions electronically — no more paper hassle.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="feature-visual-bg"></div>
+        <div class="feature-visual-cards">
+          <div class="fv-card">
+            <div class="fv-icon" style="background:var(--teal-50);">🩺</div>
+            <div><div class="fv-title">Lab Results Ready</div><div class="fv-sub">Maria S. · Lipid Panel · Today 2:34 PM</div></div>
+            <div class="fv-right"><div class="fv-badge green">Normal</div></div>
+          </div>
+          <div class="fv-card">
+            <div class="fv-icon" style="background:#FEF3C7;">💊</div>
+            <div><div class="fv-title">Prescription Renewed</div><div class="fv-sub">Amlodipine 10mg · Dr. Santos · Just now</div></div>
+            <div class="fv-right"><div class="fv-badge amber">3 Refills</div></div>
+          </div>
+          <div class="fv-card">
+            <div class="fv-icon" style="background:#DBEAFE;">📅</div>
+            <div><div class="fv-title">Appointment Confirmed</div><div class="fv-sub">May 15 · 10:30 AM · Dr. Reyes</div></div>
+            <div class="fv-right"><div class="fv-badge blue">Confirmed</div></div>
+          </div>
+          <div class="fv-card">
+            <div class="fv-icon" style="background:var(--teal-50);">📊</div>
+            <div><div class="fv-title">BP Trend: Improving</div><div class="fv-sub">Last 4 readings show downward trend</div></div>
+            <div class="fv-right"><div class="fv-badge green">↓ 8mmHg</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section section-dark">
+    <div class="text-center">
+      <div class="section-eyebrow" style="color:var(--teal-300);">Patient Stories</div>
+      <div class="section-title light">What our patients <em>are saying</em></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="testimonial-text">MediCore made managing my hypertension so easy. I can see all my results online, and Dr. Santos is always responsive. I feel like my health is actually being managed, not just monitored.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:var(--teal-500);">MS</div>
+          <div><div class="testimonial-name">Maria Santos</div><div class="testimonial-role">Patient since 2022 · Hypertension</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="testimonial-text">Booking appointments used to be a headache. Now I can see all available slots, choose my preferred doctor, and get reminders — all from my phone. Truly next-level care.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:var(--blue);">JR</div>
+          <div><div class="testimonial-name">Jose Reyes</div><div class="testimonial-role">Patient since 2021 · Cardiology</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="testimonial-text">The digital prescriptions are a game-changer for me. My diabetes medications are always ready, and Dr. Torres monitors my HbA1c results proactively. I feel truly cared for.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:var(--gold);">ED</div>
+          <div><div class="testimonial-name">Elena Dela Cruz</div><div class="testimonial-role">Patient since 2020 · Endocrinology</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Band -->
+  <div class="stats-band">
+    <div class="stats-band-grid">
+      <div class="stat-item"><div class="stat-num">10,000+</div><div class="stat-lbl">Patients Served</div></div>
+      <div class="stat-item"><div class="stat-num">45</div><div class="stat-lbl">Board-Certified Specialists</div></div>
+      <div class="stat-item"><div class="stat-num">98.4%</div><div class="stat-lbl">Patient Satisfaction Rate</div></div>
+      <div class="stat-item"><div class="stat-num">15 yrs</div><div class="stat-lbl">Serving Metro Manila</div></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-text">Medi<em>Core</em></div>
+        <div class="footer-tagline">Bringing world-class healthcare to every Filipino family. Trusted by 10,000+ patients across Metro Manila since 2011.</div>
+        <div style="margin-top:16px;font-size:12px;color:var(--warm-600);">📞 (02) 8888-1234 · 📧 care@medicore.ph</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <a class="footer-link">Internal Medicine</a>
+        <a class="footer-link">Cardiology</a>
+        <a class="footer-link">Neurology</a>
+        <a class="footer-link">Endocrinology</a>
+        <a class="footer-link">Oncology</a>
+        <a class="footer-link">Laboratory</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Patients</div>
+        <a class="footer-link" onclick="openModal()">Patient Login</a>
+        <a class="footer-link" onclick="showSection('book')">Book Appointment</a>
+        <a class="footer-link">Patient Rights</a>
+        <a class="footer-link">Insurance & PhilHealth</a>
+        <a class="footer-link">FAQs</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <a class="footer-link" onclick="showSection('about')">About MediCore</a>
+        <a class="footer-link" onclick="showSection('doctors')">Our Doctors</a>
+        <a class="footer-link" onclick="showSection('contact')">Contact Us</a>
+        <a class="footer-link">Privacy Policy</a>
+        <a class="footer-link">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 MediCore Health Systems Inc. · All rights reserved. · Philippine General Hospital, Manila</div>
+      <div class="footer-badges">
+        <div class="footer-badge">HIPAA Compliant</div>
+        <div class="footer-badge">DOH Accredited</div>
+        <div class="footer-badge">PhilHealth Partner</div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SECTION: SERVICES                             -->
+<!-- ═══════════════════════════════════════════════ -->
+<section id="section-services" class="page">
+  <div style="background:var(--teal-900);padding:64px 5%;">
+    <div class="section-eyebrow" style="color:var(--teal-300);">What We Offer</div>
+    <div class="section-title light">Full-spectrum <em>healthcare services</em></div>
+    <div class="section-desc light">World-class specialists, diagnostic facilities, and compassionate nursing care — all under one roof.</div>
+  </div>
+
+  <div class="section">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:flex;gap:24px;">
+        <div style="font-size:44px;flex-shrink:0;">🫀</div>
+        <div><div style="font-size:19px;font-weight:700;margin-bottom:8px;">Cardiology</div><div style="font-size:13.5px;color:var(--text-body);line-height:1.7;margin-bottom:14px;">Comprehensive heart care including ECG, echocardiogram, Holter monitoring, stress testing, and cardiac rehabilitation.</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">ECG</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Echocardiogram</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Stress Test</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Holter</span></div><button class="btn-book-doc" style="margin-top:16px;border-radius:var(--radius-full);padding:10px 24px;width:auto;" onclick="showSection('book')">Book Cardiology Consult</button></div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:flex;gap:24px;">
+        <div style="font-size:44px;flex-shrink:0;">🩺</div>
+        <div><div style="font-size:19px;font-weight:700;margin-bottom:8px;">Internal Medicine</div><div style="font-size:13.5px;color:var(--text-body);line-height:1.7;margin-bottom:14px;">Comprehensive adult primary care, chronic disease management (HTN, DM, COPD), annual physicals, and preventive medicine.</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Annual PE</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">HTN Management</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">DM Care</span></div><button class="btn-book-doc" style="margin-top:16px;border-radius:var(--radius-full);padding:10px 24px;width:auto;" onclick="showSection('book')">Book Now</button></div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:flex;gap:24px;">
+        <div style="font-size:44px;flex-shrink:0;">🧠</div>
+        <div><div style="font-size:19px;font-weight:700;margin-bottom:8px;">Neurology</div><div style="font-size:13.5px;color:var(--text-body);line-height:1.7;margin-bottom:14px;">Brain and nervous system disorders — stroke management, epilepsy, migraine, Parkinson's, dementia, and EEG testing.</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">EEG</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Stroke Care</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Migraine</span></div><button class="btn-book-doc" style="margin-top:16px;border-radius:var(--radius-full);padding:10px 24px;width:auto;" onclick="showSection('book')">Book Now</button></div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:flex;gap:24px;">
+        <div style="font-size:44px;flex-shrink:0;">🍃</div>
+        <div><div style="font-size:19px;font-weight:700;margin-bottom:8px;">Endocrinology</div><div style="font-size:13.5px;color:var(--text-body);line-height:1.7;margin-bottom:14px;">Diabetes mellitus Types 1 & 2, thyroid disorders, adrenal gland conditions, osteoporosis, and hormonal imbalances.</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Diabetes</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Thyroid</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Hormones</span></div><button class="btn-book-doc" style="margin-top:16px;border-radius:var(--radius-full);padding:10px 24px;width:auto;" onclick="showSection('book')">Book Now</button></div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:flex;gap:24px;">
+        <div style="font-size:44px;flex-shrink:0;">🔬</div>
+        <div><div style="font-size:19px;font-weight:700;margin-bottom:8px;">Laboratory & Diagnostics</div><div style="font-size:13.5px;color:var(--text-body);line-height:1.7;margin-bottom:14px;">Comprehensive blood chemistry, urinalysis, imaging (X-ray, ultrasound, CT scan), and same-day digital results delivery.</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">CBC</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Ultrasound</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">CT Scan</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">X-Ray</span></div><button class="btn-book-doc" style="margin-top:16px;border-radius:var(--radius-full);padding:10px 24px;width:auto;" onclick="showSection('book')">Book Now</button></div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:flex;gap:24px;">
+        <div style="font-size:44px;flex-shrink:0;">🧬</div>
+        <div><div style="font-size:19px;font-weight:700;margin-bottom:8px;">Oncology</div><div style="font-size:13.5px;color:var(--text-body);line-height:1.7;margin-bottom:14px;">Cancer screening, tumor markers, chemotherapy support, targeted therapy planning, and multidisciplinary care coordination.</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Screening</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Chemotherapy</span><span style="padding:4px 10px;background:var(--teal-50);color:var(--teal-700);border-radius:var(--radius-full);font-size:11px;font-weight:600;">Tumor Markers</span></div><button class="btn-book-doc" style="margin-top:16px;border-radius:var(--radius-full);padding:10px 24px;width:auto;" onclick="showSection('book')">Book Now</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SECTION: DOCTORS                              -->
+<!-- ═══════════════════════════════════════════════ -->
+<section id="section-doctors" class="page">
+  <div style="background:var(--teal-900);padding:64px 5%;">
+    <div class="section-eyebrow" style="color:var(--teal-300);">Our Medical Team</div>
+    <div class="section-title light">Meet the doctors who <em>care for you</em></div>
+    <div class="section-desc light">Board-certified specialists with decades of combined experience and genuine commitment to patient-centered care.</div>
+  </div>
+
+  <div class="section">
+    <div class="doctors-grid">
+
+      <div class="doctor-card">
+        <div class="doctor-card-top">
+          <div class="doctor-avatar-wrap">
+            <div class="doctor-avatar" style="background:var(--teal-600);">DS</div>
+            <div class="doctor-avail-badge available">✓</div>
+          </div>
+          <div class="doctor-name">Dr. Danna Santos, MD</div>
+          <div class="doctor-spec">Internal Medicine</div>
+          <div class="doctor-creds">FPCM · PGH · UP Manila · 18 yrs exp.</div>
+          <div class="doctor-rating">⭐⭐⭐⭐⭐ <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">4.9 (312 reviews)</span></div>
+        </div>
+        <div class="doctor-card-bottom">
+          <div class="doctor-tags"><span class="doc-tag">Hypertension</span><span class="doc-tag">Diabetes</span><span class="doc-tag">Preventive</span></div>
+          <div class="doc-info-row">🕐 Mon–Fri: 8AM–5PM</div>
+          <div class="doc-info-row">💬 English, Filipino, Tagalog</div>
+          <div class="doc-info-row">💳 PhilHealth, Maxicare, AXA</div>
+          <button class="btn-book-doc" onclick="bookDoctor('Dr. Danna Santos','Internal Medicine')">Book Appointment</button>
+          <button class="btn-view-doc">View Full Profile</button>
+        </div>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doctor-card-top">
+          <div class="doctor-avatar-wrap">
+            <div class="doctor-avatar" style="background:#1D4ED8;">RC</div>
+            <div class="doctor-avail-badge available">✓</div>
+          </div>
+          <div class="doctor-name">Dr. Ramon Cruz, MD</div>
+          <div class="doctor-spec">Cardiology</div>
+          <div class="doctor-creds">FPCC · FACC · 22 yrs exp. · UP Manila</div>
+          <div class="doctor-rating">⭐⭐⭐⭐⭐ <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">4.8 (284 reviews)</span></div>
+        </div>
+        <div class="doctor-card-bottom">
+          <div class="doctor-tags"><span class="doc-tag">Heart Disease</span><span class="doc-tag">Arrhythmia</span><span class="doc-tag">ECG</span></div>
+          <div class="doc-info-row">🕐 Tue–Thu, Sat: 9AM–4PM</div>
+          <div class="doc-info-row">💬 English, Filipino</div>
+          <div class="doc-info-row">💳 PhilHealth, Intellicare, Medicard</div>
+          <button class="btn-book-doc" onclick="bookDoctor('Dr. Ramon Cruz','Cardiology')">Book Appointment</button>
+          <button class="btn-view-doc">View Full Profile</button>
+        </div>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doctor-card-top">
+          <div class="doctor-avatar-wrap">
+            <div class="doctor-avatar" style="background:#7C3AED;">ML</div>
+            <div class="doctor-avail-badge busy">!</div>
+          </div>
+          <div class="doctor-name">Dr. Maria Lim, MD</div>
+          <div class="doctor-spec">Neurology</div>
+          <div class="doctor-creds">FPNA · St. Luke's · 15 yrs exp.</div>
+          <div class="doctor-rating">⭐⭐⭐⭐⭐ <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">4.9 (198 reviews)</span></div>
+        </div>
+        <div class="doctor-card-bottom">
+          <div class="doctor-tags"><span class="doc-tag">Stroke</span><span class="doc-tag">Epilepsy</span><span class="doc-tag">Migraine</span></div>
+          <div class="doc-info-row">🕐 Mon, Wed, Fri: 10AM–3PM</div>
+          <div class="doc-info-row">💬 English, Filipino, Mandarin</div>
+          <div class="doc-info-row">💳 PhilHealth, Maxicare, Sun Life</div>
+          <button class="btn-book-doc" onclick="bookDoctor('Dr. Maria Lim','Neurology')">Book Appointment</button>
+          <button class="btn-view-doc">View Full Profile</button>
+        </div>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doctor-card-top">
+          <div class="doctor-avatar-wrap">
+            <div class="doctor-avatar" style="background:var(--gold);">JT</div>
+            <div class="doctor-avail-badge available">✓</div>
+          </div>
+          <div class="doctor-name">Dr. Juan Torres, MD</div>
+          <div class="doctor-spec">Endocrinology</div>
+          <div class="doctor-creds">FACE · FPCP · 12 yrs exp. · UST</div>
+          <div class="doctor-rating">⭐⭐⭐⭐⭐ <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">4.7 (156 reviews)</span></div>
+        </div>
+        <div class="doctor-card-bottom">
+          <div class="doctor-tags"><span class="doc-tag">Diabetes</span><span class="doc-tag">Thyroid</span><span class="doc-tag">Obesity</span></div>
+          <div class="doc-info-row">🕐 Mon–Fri: 1PM–6PM</div>
+          <div class="doc-info-row">💬 English, Filipino, Ilocano</div>
+          <div class="doc-info-row">💳 PhilHealth, Maxicare, HMO</div>
+          <button class="btn-book-doc" onclick="bookDoctor('Dr. Juan Torres','Endocrinology')">Book Appointment</button>
+          <button class="btn-view-doc">View Full Profile</button>
+        </div>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doctor-card-top">
+          <div class="doctor-avatar-wrap">
+            <div class="doctor-avatar" style="background:#DC2626;">AF</div>
+            <div class="doctor-avail-badge available">✓</div>
+          </div>
+          <div class="doctor-name">Dr. Ana Flores, MD</div>
+          <div class="doctor-spec">Oncology</div>
+          <div class="doctor-creds">FPSMO · MSKCC Fellow · 20 yrs exp.</div>
+          <div class="doctor-rating">⭐⭐⭐⭐⭐ <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">5.0 (94 reviews)</span></div>
+        </div>
+        <div class="doctor-card-bottom">
+          <div class="doctor-tags"><span class="doc-tag">Cancer Screening</span><span class="doc-tag">Chemo</span><span class="doc-tag">Palliative</span></div>
+          <div class="doc-info-row">🕐 Tue–Fri: 9AM–4PM</div>
+          <div class="doc-info-row">💬 English, Filipino</div>
+          <div class="doc-info-row">💳 PhilHealth, Maxicare, AXA</div>
+          <button class="btn-book-doc" onclick="bookDoctor('Dr. Ana Flores','Oncology')">Book Appointment</button>
+          <button class="btn-view-doc">View Full Profile</button>
+        </div>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doctor-card-top">
+          <div class="doctor-avatar-wrap">
+            <div class="doctor-avatar" style="background:#059669;">LV</div>
+            <div class="doctor-avail-badge available">✓</div>
+          </div>
+          <div class="doctor-name">Dr. Luis Villanueva, MD</div>
+          <div class="doctor-spec">Pulmonology</div>
+          <div class="doctor-creds">FPCCP · UERMMMC · 16 yrs exp.</div>
+          <div class="doctor-rating">⭐⭐⭐⭐⭐ <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">4.8 (211 reviews)</span></div>
+        </div>
+        <div class="doctor-card-bottom">
+          <div class="doctor-tags"><span class="doc-tag">Asthma</span><span class="doc-tag">COPD</span><span class="doc-tag">TB Care</span></div>
+          <div class="doc-info-row">🕐 Mon, Wed, Thu: 8AM–3PM</div>
+          <div class="doc-info-row">💬 English, Filipino, Bisaya</div>
+          <div class="doc-info-row">💳 PhilHealth, Medicard, Pacific Cross</div>
+          <button class="btn-book-doc" onclick="bookDoctor('Dr. Luis Villanueva','Pulmonology')">Book Appointment</button>
+          <button class="btn-view-doc">View Full Profile</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SECTION: ABOUT                                -->
+<!-- ═══════════════════════════════════════════════ -->
+<section id="section-about" class="page">
+  <div style="background:var(--teal-900);padding:64px 5%;">
+    <div class="section-eyebrow" style="color:var(--teal-300);">Our Story</div>
+    <div class="section-title light">Healing lives since <em>2011</em></div>
+  </div>
+
+  <div class="section">
+    <div class="about-grid">
+      <div>
+        <div class="about-img">
+          <div class="about-visual-rings">
+            <svg viewBox="0 0 400 460" style="width:100%;height:100%;"><circle cx="200" cy="230" r="100" fill="none" stroke="white" stroke-width="0.8"/><circle cx="200" cy="230" r="160" fill="none" stroke="white" stroke-width="0.8"/><circle cx="200" cy="230" r="220" fill="none" stroke="white" stroke-width="0.8"/></svg>
+          </div>
+          <div class="about-center">
+            <div class="about-icon">🏥</div>
+            <div class="about-center-text">Philippine General Hospital<br>Campus — Manila</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-eyebrow">About MediCore</div>
+        <div class="section-title">Where <em>science meets</em> compassion</div>
+        <p class="about-text">Founded in 2011, MediCore Health Systems was born from a simple belief: every Filipino deserves access to world-class healthcare — not just those who can afford it. What began as a small internal medicine practice has grown into a full-service multi-specialty clinic serving over 10,000 patients across Metro Manila.</p>
+        <p class="about-text">We combine the latest medical technology with the warmth and trust of a family doctor. Our physicians are board-certified specialists trained at the Philippines' top medical institutions and abroad, committed to evidence-based, patient-centered care.</p>
+        <p class="about-text">In 2022, we launched MediCore Digital — our electronic health record platform — becoming one of the first clinics in the Philippines to offer fully integrated digital health records, e-prescriptions, and online appointment booking.</p>
+        <ul class="about-bullets">
+          <li class="about-bullet"><span class="bullet-check">✓</span> DOH-accredited multi-specialty clinic</li>
+          <li class="about-bullet"><span class="bullet-check">✓</span> PhilHealth Certified Healthcare Provider</li>
+          <li class="about-bullet"><span class="bullet-check">✓</span> ISO 9001:2015 Quality Management Certified</li>
+          <li class="about-bullet"><span class="bullet-check">✓</span> HIPAA-compliant electronic health records</li>
+          <li class="about-bullet"><span class="bullet-check">✓</span> JCI (Joint Commission International) Accredited</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="text-center">
+      <div class="section-eyebrow">Our Mission & Values</div>
+      <div class="section-title" style="margin:0 auto 16px;">Built on <em>three pillars</em></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;">
+      <div style="text-align:center;padding:36px 24px;background:white;border:1px solid var(--border);border-radius:var(--radius-lg);">
+        <div style="font-size:48px;margin-bottom:16px;">🎯</div>
+        <div style="font-size:19px;font-weight:700;margin-bottom:10px;">Excellence</div>
+        <div style="font-size:14px;color:var(--text-body);line-height:1.7;">We pursue the highest standards in clinical practice, continuous education, and patient outcomes — never settling for good enough.</div>
+      </div>
+      <div style="text-align:center;padding:36px 24px;background:white;border:1px solid var(--border);border-radius:var(--radius-lg);">
+        <div style="font-size:48px;margin-bottom:16px;">❤️</div>
+        <div style="font-size:19px;font-weight:700;margin-bottom:10px;">Compassion</div>
+        <div style="font-size:14px;color:var(--text-body);line-height:1.7;">Every patient is a person, not a case number. We treat the whole individual — mind, body, and spirit — with dignity and respect.</div>
+      </div>
+      <div style="text-align:center;padding:36px 24px;background:white;border:1px solid var(--border);border-radius:var(--radius-lg);">
+        <div style="font-size:48px;margin-bottom:16px;">🤝</div>
+        <div style="font-size:19px;font-weight:700;margin-bottom:10px;">Accessibility</div>
+        <div style="font-size:14px;color:var(--text-body);line-height:1.7;">Quality healthcare should be available to everyone. We partner with PhilHealth and major HMOs to make care affordable and reachable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SECTION: CONTACT                              -->
+<!-- ═══════════════════════════════════════════════ -->
+<section id="section-contact" class="page">
+  <div style="background:var(--teal-900);padding:64px 5%;">
+    <div class="section-eyebrow" style="color:var(--teal-300);">Get In Touch</div>
+    <div class="section-title light">We're here to <em>help you</em></div>
+    <div class="section-desc light">Reach out for appointments, inquiries, or any concerns. Our team responds within 1 business hour.</div>
+  </div>
+
+  <div class="section">
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-card-icon">📍</div>
+        <div class="info-card-title">Location</div>
+        <div class="info-card-text">Taft Avenue, Ermita<br>Manila, Metro Manila 1000<br>Philippines (Near PGH)</div>
+        <a class="info-card-link">Get Directions →</a>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📞</div>
+        <div class="info-card-title">Contact Numbers</div>
+        <div class="info-card-text">
+          📞 (02) 8888-1234<br>
+          📱 +63 917 888 5678 (Viber/WhatsApp)<br>
+          📧 care@medicore.ph
+        </div>
+        <a class="info-card-link">Send us a message →</a>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🕐</div>
+        <div class="info-card-title">Clinic Hours</div>
+        <table class="hours-table">
+          <tr><td>Monday – Friday</td><td>7:00 AM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td>8:00 AM – 5:00 PM</td></tr>
+          <tr><td>Sunday</td><td>9:00 AM – 2:00 PM</td></tr>
+          <tr><td>Holidays</td><td style="color:var(--red);">Emergency Only</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;">
+      <div style="font-size:20px;font-weight:700;margin-bottom:24px;">Send us a Message</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" placeholder="Your name"></div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" placeholder="you@email.com" type="email"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Subject</label><select class="form-input form-select"><option>General Inquiry</option><option>Appointment Question</option><option>Billing & Insurance</option><option>Medical Records Request</option><option>Feedback / Complaint</option></select></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-input form-textarea" placeholder="How can we help you?"></textarea></div>
+      <button class="btn-submit" style="width:auto;padding:12px 36px;border-radius:var(--radius-full);">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SECTION: BOOK APPOINTMENT                     -->
+<!-- ═══════════════════════════════════════════════ -->
+<section id="section-book" class="page">
+  <div style="background:var(--teal-900);padding:48px 5%;">
+    <div class="section-eyebrow" style="color:var(--teal-300);">Online Booking</div>
+    <div class="section-title light">Schedule your <em>appointment</em></div>
+  </div>
+
+  <div style="padding:48px 5%;">
+    <div class="booking-wrapper">
+      <div class="booking-left">
+        <div class="booking-left-title">Book an appointment <em>in minutes</em></div>
+        <div class="booking-left-desc">Fill in your details and choose a convenient time. Our team will confirm your appointment within 30 minutes via SMS and email.</div>
+        <div class="booking-info-item">
+          <div class="booking-info-icon">✅</div>
+          <div><div class="booking-info-title">Instant Confirmation</div><div class="booking-info-sub">Receive SMS & email within 30 mins</div></div>
+        </div>
+        <div class="booking-info-item">
+          <div class="booking-info-icon">🔔</div>
+          <div><div class="booking-info-title">Appointment Reminders</div><div class="booking-info-sub">24-hour and 1-hour reminders sent automatically</div></div>
+        </div>
+        <div class="booking-info-item">
+          <div class="booking-info-icon">🔄</div>
+          <div><div class="booking-info-title">Easy Rescheduling</div><div class="booking-info-sub">Reschedule or cancel up to 2 hours before</div></div>
+        </div>
+        <div class="booking-info-item">
+          <div class="booking-info-icon">💳</div>
+          <div><div class="booking-info-title">PhilHealth & HMO Accepted</div><div class="booking-info-sub">Maxicare, AXA, Intellicare, Medicard & more</div></div>
+        </div>
+      </div>
+
+      <div class="booking-right">
+        <div id="booking-form-wrap">
+          <div class="booking-right-title">Appointment Details</div>
+
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="b-fname" placeholder="Juan"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="b-lname" placeholder="Dela Cruz"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-input" id="b-phone" placeholder="+63 9XX XXX XXXX" type="tel"></div>
+            <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" id="b-email" placeholder="juan@email.com" type="email"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Department / Specialty</label>
+            <select class="form-input form-select" id="b-dept" onchange="updateDoctors()">
+              <option value="">-- Select Specialty --</option>
+              <option value="internal">Internal Medicine</option>
+              <option value="cardiology">Cardiology</option>
+              <option value="neurology">Neurology</option>
+              <option value="endocrinology">Endocrinology</option>
+              <option value="oncology">Oncology</option>
+              <option value="pulmonology">Pulmonology</option>
+              <option value="lab">Laboratory & Diagnostics</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Preferred Doctor</label>
+            <select class="form-input form-select" id="b-doctor">
+              <option value="">-- Select doctor --</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Preferred Date</label><input class="form-input" id="b-date" type="date" onchange="generateSlots()"></div>
+            <div class="form-group"><label class="form-label">Consultation Type</label>
+              <select class="form-input form-select" id="b-type">
+                <option>In-Person</option>
+                <option>Teleconsult (Video)</option>
+                <option>Teleconsult (Phone)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Available Time Slots</label>
+            <div class="time-slots-grid" id="time-slots">
+              <div style="font-size:13px;color:var(--text-muted);font-style:italic;">Select a date to see available slots</div>
+            </div>
+          </div>
+
+          <div class="form-group"><label class="form-label">Reason for Visit / Chief Complaint</label><textarea class="form-input form-textarea" id="b-reason" placeholder="Briefly describe your symptoms or reason for the visit…"></textarea></div>
+          <div class="form-group"><label class="form-label">PhilHealth / HMO</label>
+            <select class="form-input form-select" id="b-insurance">
+              <option>PhilHealth</option><option>Maxicare</option><option>Intellicare</option><option>AXA Philippines</option><option>Medicard</option><option>Sun Life</option><option>Cash / Self-pay</option>
+            </select>
+          </div>
+
+          <button class="btn-submit" onclick="submitBooking()">Confirm Appointment →</button>
+          <div style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:10px;">🔒 Your information is encrypted and HIPAA-compliant</div>
+        </div>
+
+        <div class="booking-success" id="booking-success">
+          <div class="success-checkmark">✅</div>
+          <div class="success-title">Appointment Confirmed!</div>
+          <div class="success-desc">We've sent a confirmation to your email and mobile number. Our team will call you within 30 minutes to verify your appointment.</div>
+          <div class="success-card" id="success-details"></div>
+          <button class="btn-submit" style="margin-top:8px;" onclick="resetBooking()">Book Another Appointment</button>
+          <button style="width:100%;padding:12px;background:none;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:14px;font-weight:600;cursor:pointer;color:var(--text-body);font-family:'Plus Jakarta Sans',sans-serif;margin-top:8px;" onclick="showSection('home')">Return to Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SECTION: PATIENT DASHBOARD                    -->
+<!-- ═══════════════════════════════════════════════ -->
+<section id="section-dashboard" class="page">
+  <div class="patient-dashboard">
+    <div class="pd-header">
+      <div class="pd-avatar">JD</div>
+      <div>
+        <div class="pd-name">Juan Dela Cruz</div>
+        <div class="pd-info">Patient ID: PT-20315 · Date of Birth: Jan 15, 1985 · Blood Type: O+ · PhilHealth: 01-288461227-1</div>
+      </div>
+      <div class="pd-actions">
+        <button class="btn-pd btn-pd-primary" onclick="showSection('book')">+ Book Appointment</button>
+        <button class="btn-pd btn-pd-outline" onclick="showSection('home')">← Back to Portal</button>
+      </div>
+    </div>
+
+    <div class="pd-grid">
+      <div class="pd-card">
+        <div class="pd-card-title"><span class="pd-card-title-icon">📅</span> Upcoming Appointments</div>
+        <div class="pd-appt-item">
+          <div class="pd-appt-date"><div class="pd-date-day">15</div><div class="pd-date-mo">MAY</div></div>
+          <div class="pd-appt-info"><div class="pd-appt-name">Dr. Danna Santos</div><div class="pd-appt-type">Follow-up · Internal Medicine · 10:30 AM</div></div>
+          <span class="badge badge-green">Confirmed</span>
+        </div>
+        <div class="pd-appt-item">
+          <div class="pd-appt-date"><div class="pd-date-day">22</div><div class="pd-date-mo">MAY</div></div>
+          <div class="pd-appt-info"><div class="pd-appt-name">Laboratory</div><div class="pd-appt-type">Blood Chemistry, CBC · 8:00 AM (Fasting)</div></div>
+          <span class="badge badge-amber">Pending</span>
+        </div>
+        <div class="pd-appt-item">
+          <div class="pd-appt-date"><div class="pd-date-day">3</div><div class="pd-date-mo">JUN</div></div>
+          <div class="pd-appt-info"><div class="pd-appt-name">Dr. Juan Torres</div><div class="pd-appt-type">Endocrinology · Diabetes Review · 2:00 PM</div></div>
+          <span class="badge badge-blue">Scheduled</span>
+        </div>
+      </div>
+
+      <div class="pd-card">
+        <div class="pd-card-title"><span class="pd-card-title-icon">📊</span> Latest Vitals</div>
+        <div class="vital-mini"><div><div class="vital-mini-lbl">Blood Pressure</div><div class="vital-mini-val">132/84 mmHg</div></div><span class="vital-mini-status vm-warning">Slightly Elevated</span></div>
+        <div class="vital-mini"><div><div class="vital-mini-lbl">Heart Rate</div><div class="vital-mini-val">76 bpm</div></div><span class="vital-mini-status vm-normal">Normal</span></div>
+        <div class="vital-mini"><div><div class="vital-mini-lbl">Blood Glucose (FBS)</div><div class="vital-mini-val">98 mg/dL</div></div><span class="vital-mini-status vm-normal">Normal</span></div>
+        <div class="vital-mini"><div><div class="vital-mini-lbl">Weight</div><div class="vital-mini-val">74 kg</div></div><span class="vital-mini-status vm-normal">BMI: 24.1</span></div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:10px;">Last recorded: May 8, 2026 · Dr. Santos</div>
+      </div>
+
+      <div class="pd-card">
+        <div class="pd-card-title"><span class="pd-card-title-icon">💊</span> Active Medications</div>
+        <div class="pd-rx-item"><div class="pd-rx-icon">💊</div><div><div class="pd-rx-name">Amlodipine 10mg</div><div class="pd-rx-dose">Once daily · For Hypertension · Refills: 2</div></div><span class="badge badge-green">Active</span></div>
+        <div class="pd-rx-item"><div class="pd-rx-icon">💊</div><div><div class="pd-rx-name">Metformin 500mg</div><div class="pd-rx-dose">Twice daily with meals · For DM2 · Refills: 1</div></div><span class="badge badge-amber">Expiring Soon</span></div>
+        <div class="pd-rx-item"><div class="pd-rx-icon">💊</div><div><div class="pd-rx-name">Aspirin 81mg</div><div class="pd-rx-dose">Once daily · Antiplatelet · Refills: 3</div></div><span class="badge badge-green">Active</span></div>
+      </div>
+
+      <div class="pd-card">
+        <div class="pd-card-title"><span class="pd-card-title-icon">🧪</span> Recent Lab Results</div>
+        <div style="padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.05);"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:13px;font-weight:500;">Complete Blood Count</span><span class="badge badge-green">Normal</span></div><div style="font-size:12px;color:var(--text-muted);">May 5, 2026 · Dr. Santos</div></div>
+        <div style="padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.05);"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:13px;font-weight:500;">Lipid Panel</span><span class="badge badge-amber">Abnormal — LDL↑</span></div><div style="font-size:12px;color:var(--text-muted);">April 28, 2026 · Dr. Santos</div></div>
+        <div style="padding:12px 0;"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:13px;font-weight:500;">HbA1c</span><span class="badge badge-green">6.1% — Controlled</span></div><div style="font-size:12px;color:var(--text-muted);">April 28, 2026 · Dr. Torres</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  LOGIN MODAL                                   -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Patient Portal</div>
+    <div class="modal-sub">Sign in to access your records and appointments</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchModalTab(this,'tab-login')">Sign In</button>
+      <button class="modal-tab" onclick="switchModalTab(this,'tab-register')">Register</button>
+    </div>
+
+    <div id="tab-login" class="modal-tab-content active">
+      <div class="form-group"><label class="form-label">Email or PhilHealth No.</label><input class="form-input" id="m-email" value="juan@email.com" placeholder="Email or PhilHealth number"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" value="••••••••" placeholder="Your password"></div>
+      <button class="btn-submit" onclick="doPatientLogin()" style="border-radius:var(--radius-md);">Sign In to Patient Portal</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted);">Forgot your password? <span style="color:var(--primary);cursor:pointer;font-weight:600;">Reset it</span></div>
+    </div>
+
+    <div id="tab-register" class="modal-tab-content">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Juan"></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Dela Cruz"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" placeholder="juan@email.com" type="email"></div>
+      <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-input" placeholder="+63 9XX XXX XXXX"></div>
+      <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-input" type="date"></div>
+      <button class="btn-submit" style="border-radius:var(--radius-md);">Create Patient Account</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── Section Navigation ───
+const sections = ['home','services','doctors','about','contact','book','dashboard'];
+
+function showSection(id) {
+  sections.forEach(s => {
+    const el = document.getElementById('section-' + s);
+    const nav = document.getElementById('nav-' + s);
+    if(el) el.classList.toggle('active', s === id);
+    if(nav) nav.classList.toggle('active', s === id);
+  });
+  window.scrollTo(0,0);
+}
+
+// ─── Modal ───
+function openModal() { document.getElementById('modal-overlay').classList.add('open'); }
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function closeModalOutside(e) { if(e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+function switchModalTab(btn, tabId) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.modal-tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+function doPatientLogin() {
+  closeModal();
+  showSection('dashboard');
+}
+
+// ─── Doctor booking ───
+function bookDoctor(name, specialty) {
+  showSection('book');
+  const deptMap = {
+    'Internal Medicine': 'internal',
+    'Cardiology': 'cardiology',
+    'Neurology': 'neurology',
+    'Endocrinology': 'endocrinology',
+    'Oncology': 'oncology',
+    'Pulmonology': 'pulmonology'
+  };
+  const deptSel = document.getElementById('b-dept');
+  if(deptSel) {
+    deptSel.value = deptMap[specialty] || '';
+    updateDoctors(name);
+  }
+}
+
+// ─── Booking Logic ───
+const doctorsByDept = {
+  internal: ['Dr. Danna Santos','Dr. Ramon Cruz'],
+  cardiology: ['Dr. Ramon Cruz'],
+  neurology: ['Dr. Maria Lim'],
+  endocrinology: ['Dr. Juan Torres'],
+  oncology: ['Dr. Ana Flores'],
+  pulmonology: ['Dr. Luis Villanueva'],
+  lab: ['Laboratory Walk-in','Dr. Danna Santos (order)']
+};
+
+function updateDoctors(preferredName) {
+  const dept = document.getElementById('b-dept').value;
+  const sel = document.getElementById('b-doctor');
+  sel.innerHTML = '<option value="">-- Select doctor --</option>';
+  const docs = doctorsByDept[dept] || [];
+  docs.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    if(preferredName && d === preferredName) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  document.getElementById('time-slots').innerHTML = '<div style="font-size:13px;color:var(--text-muted);font-style:italic;">Select a date to see available slots</div>';
+}
+
+const allSlots = ['08:00 AM','09:00 AM','09:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','01:00 PM','01:30 PM','02:00 PM','02:30 PM','03:00 PM','03:30 PM','04:00 PM','04:30 PM','05:00 PM'];
+const takenIdxs = [0,2,5,8,12];
+let selectedSlot = null;
+
+function generateSlots() {
+  const container = document.getElementById('time-slots');
+  container.innerHTML = '';
+  selectedSlot = null;
+  allSlots.forEach((s,i) => {
+    const div = document.createElement('div');
+    div.className = 'time-slot' + (takenIdxs.includes(i) ? ' taken' : '');
+    div.textContent = s;
+    if(!takenIdxs.includes(i)) {
+      div.onclick = () => {
+        document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+        div.classList.add('selected');
+        selectedSlot = s;
+      };
+    }
+    container.appendChild(div);
+  });
+}
+
+function submitBooking() {
+  const fname = document.getElementById('b-fname').value.trim();
+  const lname = document.getElementById('b-lname').value.trim();
+  const doctor = document.getElementById('b-doctor').value;
+  const date = document.getElementById('b-date').value;
+  const type = document.getElementById('b-type').value;
+
+  if(!fname || !lname) { alert('Please enter your full name.'); return; }
+  if(!doctor) { alert('Please select a doctor.'); return; }
+  if(!date) { alert('Please select a preferred date.'); return; }
+  if(!selectedSlot) { alert('Please select a time slot.'); return; }
+
+  const dateObj = new Date(date);
+  const dateStr = dateObj.toLocaleDateString('en-PH',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const refNum = 'MC-' + Math.floor(Math.random()*90000+10000);
+
+  document.getElementById('success-details').innerHTML = `
+    <div class="success-row"><span>Patient Name</span><span>${fname} ${lname}</span></div>
+    <div class="success-row"><span>Doctor</span><span>${doctor}</span></div>
+    <div class="success-row"><span>Date</span><span>${dateStr}</span></div>
+    <div class="success-row"><span>Time</span><span>${selectedSlot}</span></div>
+    <div class="success-row"><span>Type</span><span>${type}</span></div>
+    <div class="success-row"><span>Reference No.</span><span style="color:var(--primary);">${refNum}</span></div>
+  `;
+
+  document.getElementById('booking-form-wrap').style.display = 'none';
+  const succ = document.getElementById('booking-success');
+  succ.classList.add('show');
+}
+
+function resetBooking() {
+  document.getElementById('booking-form-wrap').style.display = 'block';
+  document.getElementById('booking-success').classList.remove('show');
+  document.getElementById('b-fname').value = '';
+  document.getElementById('b-lname').value = '';
+  document.getElementById('b-phone').value = '';
+  document.getElementById('b-email').value = '';
+  document.getElementById('b-dept').value = '';
+  document.getElementById('b-doctor').innerHTML = '<option>-- Select doctor --</option>';
+  document.getElementById('b-date').value = '';
+  document.getElementById('b-reason').value = '';
+  document.getElementById('time-slots').innerHTML = '<div style="font-size:13px;color:var(--text-muted);font-style:italic;">Select a date to see available slots</div>';
+  selectedSlot = null;
+}
+
+// Set min date to today
+const dateInput = document.getElementById('b-date');
+if(dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
